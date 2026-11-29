@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Reminder for Resti ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --blue: #6bb6df;
+  --deep: #246b9b;
+  --light: #e9f7ff;
+  --white: #ffffff;
+  --text: #326b91;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100svh;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(145deg, #bce9fa, #e8f7ff, #c6eafa);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.ocean {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  background: rgba(255,255,255,.22);
+  animation: floatUp linear infinite;
+}
+
+.bubble:nth-child(1) {
+  left: 10%; width: 22px; height: 22px;
+  animation-duration: 9s;
+}
+.bubble:nth-child(2) {
+  left: 30%; width: 12px; height: 12px;
+  animation-duration: 12s; animation-delay: 2s;
+}
+.bubble:nth-child(3) {
+  left: 55%; width: 30px; height: 30px;
+  animation-duration: 11s; animation-delay: 1s;
+}
+.bubble:nth-child(4) {
+  left: 78%; width: 17px; height: 17px;
+  animation-duration: 8s; animation-delay: 3s;
+}
+.bubble:nth-child(5) {
+  left: 90%; width: 25px; height: 25px;
+  animation-duration: 13s;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0; }
+  15% { opacity: .8; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+.wrapper {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 16px;
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 17px;
+  animation: fadeIn 1s ease;
+}
+
+.top p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: #478ab4;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 465px;
+  padding: 35px 26px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.79);
+  box-shadow: 0 18px 55px rgba(52,130,177,.16);
+  border: 1px solid rgba(255,255,255,.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #d7f1ff;
+  top: -130px;
+  right: -100px;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #e4f5ff;
+  bottom: -120px;
+  left: -80px;
+}
+
+.slide {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  animation: slideIn .65s ease;
+}
+
+.slide.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(24px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.emoji {
+  font-size: 57px;
+  margin-bottom: 20px;
+  animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--deep);
+  font-size: clamp(30px, 8vw, 43px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--deep);
+  font-size: clamp(25px, 6vw, 34px);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.message {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #527c98;
+  max-width: 330px;
+}
+
+.small {
+  margin-top: 22px;
+  color: #75a9c8;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.decor {
+  margin-top: 23px;
+  font-size: 25px;
+  letter-spacing: 7px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.1); }
+}
+
+.progress {
+  display: flex;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(48,117,160,.22);
+  transition: .3s;
+}
+
+.dot.active {
+  width: 23px;
+  border-radius: 10px;
+  background: #5ba9d5;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+  width: 100%;
+  max-width: 440px;
+}
+
+button {
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.nav {
+  padding: 12px 24px;
+  border-radius: 30px;
+  background: #4d9fce;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(62,143,190,.2);
+}
+
+.nav:hover {
+  background: #267eae;
+  transform: translateY(-2px);
+}
+
+.nav:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.music {
+  margin-top: 18px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid white;
+  padding: 10px 19px;
+  border-radius: 30px;
+  color: #397fa7;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.music:hover {
+  background: white;
+}
+
+.footer {
+  margin-top: 16px;
+  color: #5c91b2;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  animation: heartFly 2s ease-out forwards;
+}
+
+@keyframes heartFly {
+  0% { transform: translateY(0) scale(.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-150px) rotate(25deg) scale(1.5); opacity: 0; }
+}
+
+@media(max-height: 700px) {
+  .wrapper { padding: 12px; }
+  .card { min-height: 390px; padding: 25px 20px; }
+  .emoji { font-size: 43px; margin-bottom: 12px; }
+  .message { font-size: 13px; line-height: 1.7; }
+  h2 { margin-bottom: 12px; }
+}
+
+@media(max-width: 360px) {
+  .card { min-height: 420px; padding: 25px 18px; }
+  .message { font-size: 14px; }
+  .nav { padding: 11px 18px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ocean">
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+</div>
+
+<main class="wrapper">
+
+  <header class="top">
+    <p>A LITTLE LOVE LETTER ♡</p>
+  </header>
+
+  <section class="card">
+
+    <!-- SLIDE 1 -->
+    <article class="slide active">
+      <div class="emoji">🐳</div>
+      <h1>Hey, Resti!</h1>
+      <p class="message">
+        I made something small for you.
+        Just a little reminder that
+        someone is really proud of you.
+      </p>
+      <p class="small">Take a deep breath. This is for you ♡</p>
+      <div class="decor">☁️ ♡ ☁️</div>
+    </article>
+
+    <!-- SLIDE 2 -->
+    <article class="slide">
+      <div class="emoji">🌷</div>
+      <h2>Thank you for today.</h2>
+      <p class="message">
+        Aku tahu hari ini mungkin nggak mudah.
+        Kamu lagi kurang fit, badan juga belum
+        sepenuhnya enak, tapi kamu tetap berusaha
+        menjalani tanggung jawabmu.
+        <br><br>
+        Thank you for trying your best today.
+        Aku bangga sama kamu, Resti.
+      </p>
+      <div class="decor">♡ ✨ ♡</div>
+    </article>
+
+    <!-- SLIDE 3 -->
+    <article class="slide">
+      <div class="emoji">☁️</div>
+      <h2>One thing at a time.</h2>
+      <p class="message">
+        Jangan terlalu takut sama masalah
+        yang bahkan belum terjadi.
+        <br><br>
+        Kamu nggak harus memikirkan semua
+        hal sekaligus. Fokus sama apa yang
+        ada di depanmu sekarang, satu per satu.
+        <br><br>
+        You're doing better than you think.
+      </p>
+      <div class="decor">🌊 🫧 🌊</div>
+    </article>
+
+    <!-- SLIDE 4 -->
+    <article class="slide">
+      <div class="emoji">🧸</div>
+      <h2>I know it's not easy.</h2>
+      <p class="message">
+        Aku tahu mungkin ada banyak hal
+        yang melelahkan dan menjengkelkan
+        selama magang.
+        <br><br>
+        Mungkin ada pekerjaan yang bikin capek,
+        situasi yang bikin kesal, atau orang-orang
+        yang kadang sulit dimengerti.
+        <br><br>
+        But Resti, you have done your best.
+      </p>
+      <div class="decor">♡ 🐚 ♡</div>
+    </article>
+
+    <!-- SLIDE 5 -->
+    <article class="slide">
+      <div class="emoji">🌙</div>
+      <h2>You've done enough for today.</h2>
+      <p class="message">
+        Sebentar lagi kamu bisa istirahat
+        dengan tenang.
+        <br><br>
+        Jangan lupa makan, minum, dan
+        kasih tubuhmu waktu untuk pulih.
+        Kamu nggak harus selalu kuat.
+        <br><br>
+        Istirahat juga bagian dari perjuangan.
+      </p>
+      <div class="decor">☁️ ⭐ ☁️</div>
+    </article>
+
+    <!-- SLIDE 6 -->
+    <article class="slide">
+      <div class="emoji">💙</div>
+      <h2>Dikit lagi, bisa yuk!</h2>
+      <p class="message">
+        Terus berikan yang terbaik untuk Tuhan.
+        Bukan berarti kamu harus sempurna,
+        tapi kamu sudah berusaha dengan
+        hati yang terbaik.
+        <br><br>
+        Jangan lupa, aku selalu mendukungmu.
+        I'm so proud of you, Resti.
+        <br><br>
+        I love you. Take care, okay?
+      </p>
+      <div class="decor">♡ ♡ ♡</div>
+      <p class="small">Made with love, just for you.</p>
+    </article>
+
+  </section>
+
+  <div class="progress" id="progress"></div>
+
+  <nav class="controls">
+    <button class="nav" id="prev" onclick="changeSlide(-1)">
+      ← Back
+    </button>
+    <button class="nav" id="next" onclick="changeSlide(1)">
+      Next →
+    </button>
+  </nav>
+
+  <button class="music" id="musicBtn" onclick="toggleMusic()">
+    ♫ Play our song
+  </button>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <footer class="footer">
+    MADE WITH LOVE · FOR RESTI ♡
+  </footer>
+
+</main>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const progress = document.getElementById('progress');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+let current = 0;
+
+slides.forEach((slide, index) => {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (index === 0 ? ' active' : '');
+  progress.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.dot');
+
+function showSlide(index) {
+  slides.forEach(slide => slide.classList.remove('active'));
+  dots.forEach(dot => dot.classList.remove('active'));
+
+  slides[index].classList.add('active');
+  dots[index].classList.add('active');
+
+  prev.disabled = index === 0;
+  next.textContent = index === slides.length - 1
+    ? 'Read again ↻'
+    : 'Next →';
+}
+
+function changeSlide(direction) {
+  if (current === slides.length - 1 && direction === 1) {
+    current = 0;
+  } else {
+    current = Math.max(
+      0,
+      Math.min(slides.length - 1, current + direction)
+    );
+  }
+
+  showSlide(current);
+
+  if (direction === 1) {
+    createHeart();
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = ['♡', '💙', '✨', '🫧'][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.left = Math.random() * 85 + 5 + 'vw';
+  heart.style.top = '75vh';
+  heart.style.fontSize = '25px';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 2100);
+}
+
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.textContent = '♫ Pause our song';
+    } catch (error) {
+      musicBtn.textContent = 'Music unavailable — check lagu.mp3';
+    }
+  } else {
+    music.pause();
+    musicBtn.textContent = '♫ Play our song';
+  }
+}
+
+music.addEventListener('ended', () => {
+  musicBtn.textContent = '♫ Play our song';
+});
+
+// Swipe left/right on mobile
+let touchStartX = 0;
+
+document.querySelector('.card').addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+document.querySelector('.card').addEventListener('touchend', e => {
+  const difference = e.changedTouches[0].screenX - touchStartX;
+
+  if (difference < -50) changeSlide(1);
+  if (difference > 50) changeSlide(-1);
+}, { passive: true });
+
+showSlide(current);
+</script>
+
+</body>
+</html>
